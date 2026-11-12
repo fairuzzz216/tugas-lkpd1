@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LKPD JavaScript - Fairuz</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #071426;
+    --panel: #102541;
+    --panel2: #173454;
+    --blue: #2389ff;
+    --cyan: #55c8ff;
+    --white: #f0f6ff;
+    --muted: #a9bdd5;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+}
+
+header {
+    background: rgba(7,20,38,.95);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #244568;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--cyan);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--cyan);
+}
+
+.hero {
+    min-height: 500px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(circle at 80% 40%, #14518b 0%, transparent 35%),
+    linear-gradient(120deg,#071426,#102e50);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.tag {
+    background: #173d65;
+    color: #72d1ff;
+    padding: 9px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(35px,6vw,65px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg,#1478e9,#35b9ff);
+    padding: 13px 25px;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 12px;
+    color: var(--cyan);
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #244568;
+    padding: 25px;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+}
+
+.card h3 {
+    color: var(--cyan);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.content {
+    background: var(--panel);
+    border: 1px solid #244568;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.content h3 {
+    color: var(--cyan);
+    margin-bottom: 15px;
+}
+
+pre {
+    background: #050d19;
+    color: #8fe1ff;
+    padding: 18px;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    min-width: 400px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+th, td {
+    border: 1px solid #345577;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #17436b;
+    color: var(--cyan);
+}
+
+td {
+    color: var(--white);
+}
+
+.answer {
+    color: #72d9a4;
+    font-weight: bold;
+}
+
+.question {
+    background: #142f4d;
+    padding: 17px;
+    border-radius: 10px;
+    margin: 12px 0;
+}
+
+.question p {
+    margin-bottom: 8px;
+}
+
+.question span {
+    color: #72d9a4;
+}
+
+.badge {
+    color: #79d7ff;
+    font-size: 13px;
+    background: #193e60;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+footer {
+    text-align: center;
+    background: #040c17;
+    padding: 30px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+#top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--blue);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 50%;
+    text-decoration: none;
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FAIRUZ.DEV</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#materi">Materi</a>
+        <a href="#aktivitas">Aktivitas</a>
+        <a href="#asesmen">Soal</a>
+        <a href="#refleksi">Refleksi</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <span class="tag">LKPD • DASAR-DASAR PPLG</span>
+        <h1>Belajar <span>JavaScript</span><br>Input, Output & Aritmatika</h1>
+        <p>
+            Selamat datang di media pembelajaran interaktif.
+            Pelajari konsep input, output, variable, dan operator
+            aritmatika JavaScript dengan mudah dan menyenangkan.
+        </p>
+        <a href="#materi" class="btn">Mulai Belajar →</a>
+    </div>
+</div>
+
+<section>
+    <h2 class="section-title">Identitas Pembelajaran</h2>
+    <p class="subtitle">Informasi kegiatan pembelajaran LKPD.</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Nama</h3>
+            <p>Muhammad Fairuz Nadhir A</p>
+        </div>
+        <div class="card">
+            <h3>Sekolah</h3>
+            <p>SMKN 1 GARUT</p>
+        </div>
+        <div class="card">
+            <h3>Mata Pelajaran</h3>
+            <p>Dasar-Dasar PPLG</p>
+        </div>
+        <div class="card">
+            <h3>Materi</h3>
+            <p>JavaScript Input, Output & Aritmatika</p>
+        </div>
+    </div>
+</section>
+
+<section id="materi">
+    <h2 class="section-title">C. Bahan Ajar</h2>
+    <p class="subtitle">Materi dasar JavaScript sesuai LKPD.</p>
+
+    <div class="content">
+        <h3>1. Mengingat Variable</h3>
+        Variable adalah tempat untuk menyimpan data.
+
+        <pre>let nama = "Budi";
+let umur = 17;
+let nilai = 85;</pre>
+    </div>
+
+    <div class="content">
+        <h3>2. Input – Process – Output</h3>
+        <p>INPUT → PROCESS → OUTPUT</p>
+        <pre>let harga = 5000;
+let jumlah = 3;
+let total = harga * jumlah;
+console.log(total);</pre>
+    </div>
+
+    <div class="content">
+        <h3>3. Output dengan console.log()</h3>
+        <pre>console.log("Halo");
+
+let nama = "Budi";
+console.log(nama);
+console.log("Nama saya adalah", nama);</pre>
+    </div>
+
+    <div class="content">
+        <h3>4. Input dengan prompt()</h3>
+        <pre>let nama = prompt("Masukkan nama:");
+console.log(nama);</pre>
+        Alur: Pengguna mengetik → prompt() → variable → console.log().
+    </div>
+
+    <div class="content">
+        <h3>5. Operator Aritmatika</h3>
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Operator</th>
+                <th>Fungsi</th>
+                <th>Contoh</th>
+                <th>Hasil</th>
+            </tr>
+            <tr><td>+</td><td>Penjumlahan</td><td>10 + 5</td><td>15</td></tr>
+            <tr><td>-</td><td>Pengurangan</td><td>10 - 5</td><td>5</td></tr>
+            <tr><td>*</td><td>Perkalian</td><td>10 * 5</td><td>50</td></tr>
+            <tr><td>/</td><td>Pembagian</td><td>10 / 5</td><td>2</td></tr>
+            <tr><td>%</td><td>Sisa pembagian</td><td>10 % 3</td><td>1</td></tr>
+        </table>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>6. Variable dalam Perhitungan</h3>
+        <pre>let nilai1 = 80;
+let nilai2 = 90;
+let total = nilai1 + nilai2;
+console.log(total);</pre>
+        <p>Hasil: 170</p>
+    </div>
+
+    <div class="content">
+        <h3>7. Contoh Kehidupan Nyata</h3>
+        Harga satu buku Rp10.000 dan membeli 3 buku.
+
+        <pre>let harga = 10000;
+let jumlah = 3;
+let total = harga * jumlah;
+console.log(total);</pre>
+        <p>Hasilnya Rp30.000.</p>
+    </div>
+
+    <div class="content">
+        <h3>8. Pola Dasar Program</h3>
+        <pre>let data1 = 10;
+let data2 = 5;
+let hasil = data1 + data2;
+console.log(hasil);
+
+let panjang = 10;
+let lebar = 5;
+let luas = panjang * lebar;
+console.log(luas);</pre>
+    </div>
+
+    <div class="content">
+        <h3>9. Catatan tentang prompt()</h3>
+        Hasil prompt() secara umum diterima sebagai teks/string.
+        Untuk mengubahnya menjadi angka dapat digunakan Number().
+
+        <pre>let angka = Number(prompt("Masukkan angka:"));</pre>
+    </div>
+</section>
+
+<section id="aktivitas">
+    <h2 class="section-title">B. LKPD – Input, Output & Operator</h2>
+    <p class="subtitle">Petunjuk pengerjaan:</p>
+
+    <div class="content">
+        <p>1. Kerjakan berurutan.</p>
+        <p>2. Jalankan setiap kode dan amati hasilnya.</p>
+        <p>3. Pahami fungsi setiap baris, jangan sekadar menyalin.</p>
+        <p>4. Jika error, baca pesan error dan cari penyebabnya.</p>
+        <p>5. Diskusikan bagian yang sulit dengan pasangan atau kelompok.</p>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 1 – Prediksi</h3>
+        <pre>let a = 10;
+let b = 5;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);</pre>
+        
+        <img src="Screenshot_20261112-131120.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Operasi</th>
+                <th>Prediksi</th>
+                <th>Hasil Sebenarnya</th>
+            </tr>
+            <tr><td>a + b</td><td>15</td><td>15</td></tr>
+            <tr><td>a - b</td><td>5</td><td>5</td></tr>
+            <tr><td>a * b</td><td>50</td><td>50</td></tr>
+            <tr><td>a / b</td><td>2</td><td>2</td></tr>
+        </table>
+        </div>
+
+        <div class="question">
+            Apakah prediksi kamu benar?
+            <p><span>Jawaban: Ya, semua prediksi benar.</span></p>
+        </div>
+        <div class="question">
+            Mengapa?
+            <p><span>Karena hasil perhitungan sesuai dengan operator aritmatika.</span></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 2 – Eksperimen</h3>
+        <pre>let a = 20;
+let b = 4;
+
+console.log(a + b);
+console.log(a - b);
+console.log(a * b);
+console.log(a / b);
+console.log(a % b);</pre>
+
+        <div class="question">
+            Prediksi:
+            <p><span>a+b = 24</span></p>
+            <p><span>a-b = 16</span></p>
+            <p><span>a*b = 80</span></p>
+            <p><span>a/b = 5</span></p>
+            <p><span>a%b = 0</span></p>
+            <img src="Screenshot_20261112-131214.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+        </div>
+        <div class="question">
+            Apa yang kamu temukan?
+            <p><span>Setiap operator memiliki fungsi perhitungan yang berbeda.</span></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 3 – Input dengan prompt()</h3>
+        <pre>let nama = prompt("Masukkan nama:");
+console.log(nama);
+
+let umur = prompt("Masukkan umur:");
+console.log(umur);</pre>
+        <img src="Screenshot_20261112-131405.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+
+        <div class="question">
+            Apa fungsi prompt()?
+            <p><span>Untuk meminta pengguna memasukkan data atau informasi.</span></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 4 – Menghitung Umur</h3>
+        <pre>let tahunLahir = prompt("Masukkan tahun lahir:");
+let tahunSekarang = 2026;
+let umur = tahunSekarang - tahunLahir;
+console.log(umur);</pre>
+        <img src="Screenshot_20261112-131514.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+
+        <div class="question">
+            Uji dengan tahun lahir kamu. Umur = ?
+            <p><span>Jawaban: 2026 dikurangi tahun lahir.</span></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 5 – Mesin Kasir Mini</h3>
+        <pre>let harga = prompt("Masukkan harga:");
+let jumlah = prompt("Masukkan jumlah:");
+let total = harga * jumlah;
+console.log(total);</pre>
+        <img src="Screenshot_20261112-131657.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+
+        <div class="question">
+            Uji: Harga = 5000, Jumlah = 4.
+            <p><span>Total = Rp20.000.</span></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 6 – Think Pair Share</h3>
+        <div class="question">
+            THINK: Mengapa membutuhkan variable total?
+            <p><span>Untuk menyimpan hasil perhitungan.</span></p>
+        </div>
+        <div class="question">
+            PAIR: Jawaban sama?
+            <p><span>Ya.</span></p>
+            Jika berbeda:
+            <p><span>Tidak ada perbedaan jawaban.</span></p>
+        </div>
+        <div class="question">
+            SHARE: Kesimpulan kelompok:
+            <p><span>Variable total digunakan untuk menyimpan hasil penjumlahan atau perhitungan.</span></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 7 – Challenge: Warung Digital</h3>
+        Buat program yang meminta nama makanan, harga, dan jumlah.
+        Tampilkan nama, harga, jumlah, dan total.
+
+        <pre>let makanan = prompt("Nama makanan:");
+let harga = Number(prompt("Harga:"));
+let jumlah = Number(prompt("Jumlah:"));
+let total = harga * jumlah;
+
+console.log(makanan);
+console.log(harga);
+console.log(jumlah);
+console.log(total);
+
+let diskon = total * 10 / 100;
+let bayar = total - diskon;
+
+console.log("Total:", total);
+console.log("Diskon:", diskon);
+console.log("Total Bayar:", bayar);</pre>
+        <img src="   Screenshot_20261112-131813.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+
+        <div class="question">
+            Kembangkan dengan diskon 10%.
+            <p><span>Jawaban: Diskon dihitung dari total dikali 10 lalu dibagi 100.</span></p>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 8 – Debugging</h3>
+        <p>Kode yang memiliki kesalahan:</p>
+
+        <pre>let harga = 5000;
+let jumlah = 3;
+let total harga = harga * jumlah;
+console.log(total harga);</pre>
+
+        <div class="question">
+            Kesalahan:
+            <p><span>Nama variable tidak boleh menggunakan spasi.</span></p>
+        </div>
+
+        <div class="question">
+            Perbaikan kode:
+            <pre>let harga = 5000;
+let jumlah = 3;
+let totalHarga = harga * jumlah;
+console.log(totalHarga);</pre>
+            <img src="Screenshot_20261112-131917.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+            <span>Hasil: 15000</span>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>Aktivitas 9 – Challenge Mandiri: Kalkulator Tabungan</h3>
+        <p>Buat program yang meminta uang awal, tabungan hari pertama, kedua, dan ketiga, lalu menghitung total.</p>
+
+        <pre>let uangAwal = Number(prompt("Uang awal:"));
+let hari1 = Number(prompt("Tabungan hari pertama:"));
+let hari2 = Number(prompt("Tabungan hari kedua:"));
+let hari3 = Number(prompt("Tabungan hari ketiga:"));
+
+let total = uangAwal + hari1 + hari2 + hari3;
+
+console.log("Total tabungan: Rp" + total);</pre>
+        <img src="Screenshot_20261112-132153.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+
+        <div class="question">
+            Total tabungan = ?
+            <p><span>Jawaban: Uang awal + hari pertama + hari kedua + hari ketiga.</span></p>
+        </div>
+    </div>
+</section>
+
+<section id="asesmen">
+    <h2 class="section-title">D. Asesmen Formatif</h2>
+    <p class="subtitle">Pertanyaan dan jawaban evaluasi pembelajaran.</p>
+
+    <div class="content">
+        <div class="question">
+            Apa output dari let a = 8; let b = 2; console.log(a + b);?
+            <p><span>Jawaban: 10</span></p>
+        </div>
+
+        <div class="question">
+            Apa output dari let a = 10; let b = 3; console.log(a % b);?
+            <p><span>Jawaban: 1</span></p>
+        </div>
+
+        <div class="question">
+            Apa fungsi prompt()?
+            <p><span>Jawaban: Meminta input dari pengguna.</span></p>
+        </div>
+
+        <div class="question">
+            Buat program menghitung luas persegi panjang dengan panjang 10 dan lebar 5.
+
+            <pre>let panjang = 10;
+let lebar = 5;
+let luas = panjang * lebar;
+console.log(luas);</pre>
+            <img src="  Screenshot_20261112-132313.jpg" alt="Hasil kode" width="360" style="max-width:100%; height:auto;">
+            <span>Jawaban: 50</span>
+        </div>
+    </div>
+
+    <div class="content">
+        <h3>E. Rubrik Penilaian</h3>
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Aspek</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+            </tr>
+            <tr><td>Memahami input-output</td><td></td><td></td><td></td><td>✓</td></tr>
+            <tr><td>Penggunaan variable</td><td></td><td></td><td></td><td>✓</td></tr>
+            <tr><td>Penggunaan operator</td><td></td><td></td><td></td><td>✓</td></tr>
+            <tr><td>Penggunaan prompt()</td><td></td><td></td><td></td><td>✓</td></tr>
+            <tr><td>Ketepatan program</td><td></td><td></td><td></td><td>✓</td></tr>
+            <tr><td>Debugging</td><td></td><td></td><td></td><td>✓</td></tr>
+            <tr><td>Kemandirian</td><td></td><td></td><td></td><td>✓</td></tr>
+            <tr><td>Kreativitas</td><td></td><td></td><td></td><td>✓</td></tr>
+        </table>
+        </div>
+        <p>Keterangan: 4 = mandiri dan benar; 3 = benar dengan sedikit bantuan; 2 = masih membutuhkan bimbingan; 1 = belum mampu.</p>
+    </div>
+</section>
+
+<section id="refleksi">
+    <h2 class="section-title">F. Refleksi Pembelajaran Mendalam</h2>
+
+    <div class="content">
+        <h3>Berkesadaran</h3>
+        <p>Hari ini saya menyadari bahwa JavaScript dapat digunakan untuk mengolah data dan membuat program.</p>
+    </div>
+
+    <div class="content">
+        <h3>Bermakna</h3>
+        <p>Materi ini dapat digunakan untuk membuat aplikasi, kalkulator, dan website interaktif.</p>
+    </div>
+
+    <div class="content">
+        <h3>Menggembirakan</h3>
+        <p>Bagian pembelajaran yang paling saya sukai adalah membuat program perhitungan.</p>
+    </div>
+
+    <h2 class="section-title">G. Exit Ticket</h2>
+
+    <div class="content">
+        <div class="question">
+            1. Satu hal yang sudah saya kuasai:
+            <p><span>Menggunakan variable dan operator aritmatika.</span></p>
+        </div>
+        <div class="question">
+            2. Satu hal yang masih membingungkan:
+            <p><span>Memperbaiki kesalahan kode yang kompleks.</span></p>
+        </div>
+        <div class="question">
+            3. Satu hal yang ingin saya coba:
+            <p><span>Membuat kalkulator sederhana menggunakan JavaScript.</span></p>
+        </div>
+    </div>
+
+    <h2 class="section-title">H. Urutan Materi Selanjutnya</h2>
+
+    <div class="content">
+        <p>01. Pengenalan JavaScript</p>
+        <p>↓</p>
+        <p>02. Variable</p>
+        <p>↓</p>
+        <p><span class="badge">03. Input – Output – Aritmatika (SEKARANG)</span></p>
+        <p>↓</p>
+        <p>04. Number & String + Konversi Data</p>
+        <p>↓</p>
+        <p>05. Operator Perbandingan</p>
+        <p>↓</p>
+        <p>06. Boolean</p>
+        <p>↓</p>
+        <p>07. Percabangan if</p>
+        <p>↓</p>
+        <p>08. if – else</p>
+        <p>↓</p>
+        <p>09. else if</p>
+        <p>↓</p>
+        <p>10. Nested if</p>
+        <p>↓</p>
+        <p>11. Perulangan</p>
+        <p>↓</p>
+        <p>12. Array</p>
+        <p>↓</p>
+        <p>13. Function</p>
+        <p>↓</p>
+        <p>14. Object</p>
+        <p>↓</p>
+        <p>15. DOM</p>
+        <p>↓</p>
+        <p>16. Event</p>
+        <p>↓</p>
+        <p>17. Mini Project</p>
+    </div>
+</section>
+
+<footer>
+    <h3>FAIRUZ.DEV</h3>
+    <p>LKPD JavaScript – Input, Output & Aritmatika</p>
+    <p>SMKN 1 GARUT • Dasar-Dasar PPLG</p>
+    <p>© 2026 Muhammad Fairuz Nadhir A</p>
+</footer>
+
+<a href="#home" id="top">↑</a>
+
+<script>
+console.log("Welcome to FAIRUZ.DEV!");
+console.log("Selamat belajar JavaScript!");
+</script>
+
+</body>
+</html>
+
